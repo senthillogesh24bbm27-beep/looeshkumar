@@ -1,0 +1,14 @@
+public int lengthOfLongestSubstring(String s) {
+    int n = s.length();
+    int[] cnt = new int[128];
+    int ans = 0, l = 0;
+    
+    for (int r = 0; r < n; ++r) {
+        cnt[s.charAt(r)]++;
+        while (cnt[s.charAt(r)] > 1) {
+            cnt[s.charAt(l++)]--;
+        }
+        ans = Math.max(ans, r - l + 1);
+    }
+    return ans;
+}
